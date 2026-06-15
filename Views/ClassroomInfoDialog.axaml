@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:conv="using:KmsDesktop.Views.Converters"
+        xmlns:models="using:KmsDesktop.Models"
+        x:Class="KmsDesktop.Views.ClassroomInfoDialog"
+        Title="รายชื่อนักเรียน"
+        Width="725" Height="501"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        SystemDecorations="Full">
+
+    <Window.Resources>
+        <conv:StudentCreditProblemConverter x:Key="CreditConverter"/>
+    </Window.Resources>
+
+    <DockPanel Margin="10">
+        <!-- Header Info -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto,*,Auto,*" RowDefinitions="Auto,Auto" Margin="0,0,0,10">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="ห้อง :" FontSize="24" FontFamily="Tahoma" Margin="5"/>
+            <TextBlock Grid.Row="0" Grid.Column="1" Name="ClassroomNameText" Foreground="Blue" FontWeight="Bold" FontSize="24" FontFamily="Tahoma" Margin="5"/>
+
+            <TextBlock Grid.Row="0" Grid.Column="2" Text="ครูประจำชั้น :" FontSize="24" FontFamily="Tahoma" Margin="5"/>
+            <TextBlock Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="3" Name="AdvisorNameText" Foreground="Blue" FontWeight="Bold" FontSize="24" FontFamily="Tahoma" Margin="5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="นร.ชาย" FontSize="20" FontFamily="Tahoma" Margin="5"/>
+            <TextBlock Grid.Row="1" Grid.Column="1" Name="MaleCountText" Foreground="Blue" FontSize="20" FontFamily="Tahoma" Margin="5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="2" Text="นร.หญิง" FontSize="20" FontFamily="Tahoma" Margin="5"/>
+            <TextBlock Grid.Row="1" Grid.Column="3" Name="FemaleCountText" Foreground="Blue" FontSize="20" FontFamily="Tahoma" Margin="5"/>
+
+            <TextBlock Grid.Row="1" Grid.Column="4" Text="รวม" FontSize="20" FontFamily="Tahoma" Margin="5"/>
+            <TextBlock Grid.Row="1" Grid.Column="5" Name="TotalCountText" Foreground="Blue" FontSize="20" FontFamily="Tahoma" Margin="5"/>
+        </Grid>
+
+        <!-- Bottom Panel -->
+        <TextBlock DockPanel.Dock="Top" Text="รายชื่อนักเรียน" FontSize="14" FontFamily="Tahoma" Margin="0,5"/>
+
+        <!-- Student List DataGrid -->
+        <DataGrid Name="StudentGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All" SelectionMode="Single" RowHeight="24" FontSize="16" FontFamily="Tahoma">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="รหัสประจำตัว" Width="150">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="models:Student">
+                            <Panel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                                <Panel.Background>
+                                    <Binding Converter="{StaticResource CreditConverter}"/>
+                                </Panel.Background>
+                                <TextBlock Text="{Binding StdId}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+                <DataGridTemplateColumn Header="ชื่อ - สกุล" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="models:Student">
+                            <Panel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                                <Panel.Background>
+                                    <Binding Converter="{StaticResource CreditConverter}"/>
+                                </Panel.Background>
+                                <TextBlock Text="{Binding FullName}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

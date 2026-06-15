@@ -1,0 +1,147 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:KmsDesktop.ViewModels"
+        xmlns:conv="using:KmsDesktop.Views.Converters"
+        xmlns:models="using:KmsDesktop.Models"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" Width="517" Height="486" CanResize="False"
+        x:Class="KmsDesktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="{Binding Title}"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <conv:StudentLimitedWarningConverter x:Key="WarningConverter"/>
+    </Window.Resources>
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel>
+        <!-- Top Menu Bar -->
+        <Menu DockPanel.Dock="Top" FontSize="12">
+            <MenuItem Header="แฟ้ม">
+                <MenuItem Header="ค้นหาและลบนักเรียน" Click="OnFindStudentClick"/>
+                <MenuItem Header="เตรียมข้อมูลปีการศึกษาใหม่" Click="OnPrepareNewEduYearClick"/>
+                <MenuItem Header="เปลี่ยนรหัสประจำตัว" Click="OnChangeStudentIdClick"/>
+                <Separator/>
+                <MenuItem Header="นำเข้าข้อมูล" Click="OnImportDataClick"/>
+                <MenuItem Header="ส่งออกข้อมูล" Click="OnExportDataClick"/>
+                <Separator/>
+                <MenuItem Header="ตั้งค่าระบบ" Click="OnSettingsClick"/>
+                <MenuItem Header="ออกจากระบบ" Click="OnExitClick"/>
+            </MenuItem>
+            <MenuItem Header="รายงาน">
+                <MenuItem Header="สรุปจำนวนนักเรียนทั้งหมด" Click="OnReportTotalSummaryClick"/>
+                <MenuItem Header="รายชื่อนักเรียนไม่ลงทะเบียน" Click="OnReportNotRegisteredClick"/>
+                <MenuItem Header="สรุปยอดค้างชำระ" Click="OnReportUnpaidSummaryClick"/>
+                <MenuItem Header="รายงานรับชำระประจำวัน" Click="OnReportDailyReceiptClick"/>
+                <MenuItem Header="รายชื่อรถโรงเรียน" Click="OnReportSchoolBusClick"/>
+            </MenuItem>
+            <MenuItem Header="เกี่ยวกับ" Click="OnAboutClick"/>
+        </Menu>
+
+        <!-- Bottom Panel -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10" Spacing="5">
+            <TextBlock Text="รวมจำนวนนักเรียน" FontSize="20" FontFamily="Tahoma"/>
+            <TextBlock Text="{Binding TotalStudentsText}" FontSize="20" Foreground="Blue" FontWeight="Bold" FontFamily="Tahoma"/>
+            <TextBlock Text="คน" FontSize="20" FontFamily="Tahoma"/>
+        </StackPanel>
+
+        <!-- Main Grid for DataGrid -->
+        <DataGrid ItemsSource="{Binding Classrooms}" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True" 
+                  GridLinesVisibility="All" 
+                  SelectionMode="Single"
+                  FontFamily="Tahoma"
+                  FontSize="16"
+                  RowHeight="24"
+                  DoubleTapped="OnDataGridDoubleTapped">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="ห้องเรียน" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="models:ClassroomStudentSum">
+                            <Panel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                                <Panel.Background>
+                                    <MultiBinding Converter="{StaticResource WarningConverter}">
+                                        <Binding />
+                                        <Binding Source="Classroom" />
+                                    </MultiBinding>
+                                </Panel.Background>
+                                <TextBlock Text="{Binding ClassroomName}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="ครูประจำชั้น" Width="200">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="models:ClassroomStudentSum">
+                            <Panel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                                <Panel.Background>
+                                    <MultiBinding Converter="{StaticResource WarningConverter}">
+                                        <Binding />
+                                        <Binding Source="Advisor" />
+                                    </MultiBinding>
+                                </Panel.Background>
+                                <TextBlock Text="{Binding AdvName}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="ชาย" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="models:ClassroomStudentSum">
+                            <Panel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                                <Panel.Background>
+                                    <MultiBinding Converter="{StaticResource WarningConverter}">
+                                        <Binding />
+                                        <Binding Source="Male" />
+                                    </MultiBinding>
+                                </Panel.Background>
+                                <TextBlock Text="{Binding MaleAmount}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="หญิง" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="models:ClassroomStudentSum">
+                            <Panel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                                <Panel.Background>
+                                    <MultiBinding Converter="{StaticResource WarningConverter}">
+                                        <Binding />
+                                        <Binding Source="Female" />
+                                    </MultiBinding>
+                                </Panel.Background>
+                                <TextBlock Text="{Binding FemaleAmount}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="รวม" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="models:ClassroomStudentSum">
+                            <Panel VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+                                <Panel.Background>
+                                    <MultiBinding Converter="{StaticResource WarningConverter}">
+                                        <Binding />
+                                        <Binding Source="Total" />
+                                    </MultiBinding>
+                                </Panel.Background>
+                                <TextBlock Text="{Binding Total}" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
